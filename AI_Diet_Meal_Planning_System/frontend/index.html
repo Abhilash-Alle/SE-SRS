@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="NutriPlan AI — AI-Based Diet and Meal Planning System for personalized meal plans, smart nutrition insights, and progress tracking."
+  />
+  <title>NutriPlan AI — Eat Better. Feel Better. Live Healthier.</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings/UI) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- =========================================================
+       A. NAVIGATION BAR
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand" aria-label="NutriPlan AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <!-- Leaf / Nutrition Logo SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">NutriPlan <span class="brand-accent">AI</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#meal-plans" class="nav-link">Meal Plans</a>
+        <a href="#about" class="nav-link">About Us</a>
+      </nav>
+
+      <!-- Desktop Auth / Action Buttons -->
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login" class="btn btn-ghost">
+          Login
+        </a>
+        <a href="/register" class="btn btn-primary">
+          Get Started
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+          <a href="#features" class="mobile-nav-link">Features</a>
+          <a href="#meal-plans" class="mobile-nav-link">Meal Plans</a>
+          <a href="#about" class="mobile-nav-link">About Us</a>
+        </nav>
+        <div class="mobile-nav-actions" id="mobileAuthActions">
+          <a href="/login" class="btn btn-outline btn-full">
+            Login
+          </a>
+          <a href="/register" class="btn btn-primary btn-full">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         B. HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <!-- Left Content -->
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>YOUR PERSONAL AI NUTRITION ASSISTANT</span>
+          </div>
+
+          <h1 class="hero-title">
+            Eat Better.<br />
+            <span class="hero-highlight">Feel Better.</span><br />
+            Live Healthier.
+          </h1>
+
+          <p class="hero-description">
+            Discover personalized meal plans designed around your goals, lifestyle,
+            dietary preferences, and nutritional needs. Make healthy eating simpler
+            with NutriPlan AI.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="/register" class="btn btn-primary btn-lg" data-plan-cta>
+              <span>Create My Meal Plan</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">
+              Explore How It Works
+            </a>
+          </div>
+
+          <!-- Trust Indicators -->
+          <ul class="hero-trust-list" aria-label="Key benefits">
+            <li class="hero-trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>Personalized nutrition</span>
+            </li>
+            <li class="hero-trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>Smart meal recommendations</span>
+            </li>
+            <li class="hero-trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>Track your progress</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Visual Composition -->
+        <div class="hero-visual reveal">
+          <div class="hero-image-frame">
+            <img
+              src="assets/images/hero-bowl.jpg"
+              alt="Balanced meal bowl with quinoa, fresh vegetables, avocado, chickpeas, and berries"
+              class="hero-image"
+            />
+
+            <!-- Floating Card 1: Top Left -->
+            <div class="floating-card floating-card-1">
+              <div class="floating-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                  <path d="M10 2c1 .5 2 2 2 5" />
+                </svg>
+              </div>
+              <div>
+                <p class="floating-card-title">Daily Nutrition</p>
+                <p class="floating-card-subtitle">Balanced meals for your goals</p>
+              </div>
+            </div>
+
+            <!-- Floating Card 2: Middle Right -->
+            <div class="floating-card floating-card-2">
+              <div class="floating-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14" />
+                  <line x1="4" y1="10" x2="4" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12" y2="3" />
+                  <line x1="20" y1="21" x2="20" y2="16" />
+                  <line x1="20" y1="12" x2="20" y2="3" />
+                  <line x1="2" y1="14" x2="6" y2="14" />
+                  <line x1="10" y1="8" x2="14" y2="8" />
+                  <line x1="18" y1="16" x2="22" y2="16" />
+                </svg>
+              </div>
+              <div>
+                <p class="floating-card-title">Personalized Plan</p>
+                <p class="floating-card-subtitle">Created around your lifestyle</p>
+              </div>
+            </div>
+
+            <!-- Floating Card 3: Bottom Left -->
+            <div class="floating-card floating-card-3">
+              <div class="floating-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                  <polyline points="16 7 22 7 22 13" />
+                </svg>
+              </div>
+              <div>
+                <p class="floating-card-title">Healthy Progress</p>
+                <p class="floating-card-subtitle">Track your journey</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         C. FEATURES SECTION
+         ========================================================= -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Core Capabilities</span>
+          <h2 class="section-title">Everything you need to eat healthier</h2>
+          <p class="section-subtitle">
+            Smart tools to make your everyday nutrition easier, more personalized,
+            and more sustainable.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <path d="M9 16l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Personalized Meal Planning</h3>
+            <p class="feature-text">
+              Generate meal plans based on your fitness goals, dietary preferences,
+              and nutritional requirements.
+            </p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart Nutrition Insights</h3>
+            <p class="feature-text">
+              Understand calories, protein, carbohydrates, fats, and other
+              nutritional values.
+            </p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Progress Tracking</h3>
+            <p class="feature-text">
+              Track weight, meal habits, and your journey toward your goals.
+            </p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 10h.01" />
+                <path d="M12 10h.01" />
+                <path d="M16 10h.01" />
+              </svg>
+            </div>
+            <h3 class="feature-title">AI Diet Assistant</h3>
+            <p class="feature-text">
+              Get answers to general nutrition questions and guidance through an
+              intelligent chat interface.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         D. HOW IT WORKS SECTION
+         ========================================================= -->
+    <section class="section section-tinted" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Simple Process</span>
+          <h2 class="section-title">Your healthier routine in 3 simple steps</h2>
+          <p class="section-subtitle">
+            Designed to turn complex nutritional calculations into an effortless
+            daily habit.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1 -->
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title">Tell Us About Yourself</h3>
+            <p class="step-text">
+              Enter your body measurements, activity level, dietary preferences,
+              allergies, and goals.
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title">Get Your Personalized Plan</h3>
+            <p class="step-text">
+              Our recommendation system selects meals according to your profile and
+              nutritional preferences.
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20v-6" />
+                  <path d="M6 20V10" />
+                  <path d="M18 20V4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="step-title">Track and Improve</h3>
+            <p class="step-text">
+              Follow your meal plans, replace meals, track progress, and improve your
+              habits.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         E. FEATURED MEALS SECTION
+         ========================================================= -->
+    <section class="section" id="meal-plans">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header-left">
+            <span class="section-eyebrow">Sample Menu Library</span>
+            <h2 class="section-title">Healthy meals. Real ingredients.</h2>
+            <p class="section-subtitle">
+              Explore nutritious meal ideas designed to fit into your everyday
+              routine.
+            </p>
+          </div>
+
+          <!-- Category Filter Controls -->
+          <div class="meal-filters" role="group" aria-label="Filter sample meals by category">
+            <button type="button" class="filter-pill active" data-filter="all">All Meals</button>
+            <button type="button" class="filter-pill" data-filter="breakfast">Breakfast</button>
+            <button type="button" class="filter-pill" data-filter="lunch">Lunch</button>
+            <button type="button" class="filter-pill" data-filter="dinner">Dinner</button>
+          </div>
+        </div>
+
+        <div class="meals-grid" id="mealsGrid">
+          <!-- Meal 1 -->
+          <article class="meal-card reveal" data-category="breakfast">
+            <div class="meal-image-wrap">
+              <img
+                src="assets/images/meal-breakfast-bowl.jpg"
+                alt="Protein-Packed Breakfast Bowl with eggs, quinoa, spinach, chickpeas, and avocado"
+                class="meal-image"
+                loading="lazy"
+              />
+              <span class="meal-category-badge">Breakfast</span>
+            </div>
+            <div class="meal-body">
+              <h3 class="meal-title">Protein-Packed Breakfast Bowl</h3>
+              <div class="meal-metrics" aria-label="Sample nutrition metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Sample Calories</span>
+                  <span class="metric-value">420 kcal</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                  <span class="metric-label">Sample Protein</span>
+                  <span class="metric-value">28g</span>
+                </div>
+              </div>
+              <div class="meal-tags">
+                <span class="tag">High Protein</span>
+                <span class="tag">Balanced</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Meal 2 -->
+          <article class="meal-card reveal" data-category="lunch">
+            <div class="meal-image-wrap">
+              <img
+                src="assets/images/meal-mediterranean-lunch.jpg"
+                alt="Mediterranean Veggie Lunch with farro, hummus, roasted zucchini, tomatoes, and feta"
+                class="meal-image"
+                loading="lazy"
+              />
+              <span class="meal-category-badge">Lunch</span>
+            </div>
+            <div class="meal-body">
+              <h3 class="meal-title">Mediterranean Veggie Lunch</h3>
+              <div class="meal-metrics" aria-label="Sample nutrition metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Sample Calories</span>
+                  <span class="metric-value">480 kcal</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                  <span class="metric-label">Sample Protein</span>
+                  <span class="metric-value">18g</span>
+                </div>
+              </div>
+              <div class="meal-tags">
+                <span class="tag">Vegetarian</span>
+                <span class="tag">Balanced</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Meal 3 -->
+          <article class="meal-card reveal" data-category="breakfast">
+            <div class="meal-image-wrap">
+              <img
+                src="assets/images/meal-oats-fruit.jpg"
+                alt="Healthy Oats and Fruit bowl topped with blueberries, strawberries, bananas, and almonds"
+                class="meal-image meal-image-oats"
+                loading="lazy"
+              />
+              <span class="meal-category-badge">Breakfast</span>
+            </div>
+            <div class="meal-body">
+              <h3 class="meal-title">Healthy Oats &amp; Fruit</h3>
+              <div class="meal-metrics" aria-label="Sample nutrition metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Sample Calories</span>
+                  <span class="metric-value">360 kcal</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                  <span class="metric-label">Sample Protein</span>
+                  <span class="metric-value">14g</span>
+                </div>
+              </div>
+              <div class="meal-tags">
+                <span class="tag">Vegetarian</span>
+                <span class="tag">Balanced</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Meal 4 -->
+          <article class="meal-card reveal" data-category="dinner">
+            <div class="meal-image-wrap">
+              <img
+                src="assets/images/meal-paneer-plate.jpg"
+                alt="Paneer Power Plate with seared herb paneer, brown rice, bell peppers, and lentil dal"
+                class="meal-image"
+                loading="lazy"
+              />
+              <span class="meal-category-badge">Dinner</span>
+            </div>
+            <div class="meal-body">
+              <h3 class="meal-title">Paneer Power Plate</h3>
+              <div class="meal-metrics" aria-label="Sample nutrition metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Sample Calories</span>
+                  <span class="metric-value">540 kcal</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                  <span class="metric-label">Sample Protein</span>
+                  <span class="metric-value">32g</span>
+                </div>
+              </div>
+              <div class="meal-tags">
+                <span class="tag">Vegetarian</span>
+                <span class="tag">High Protein</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="sample-disclaimer reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>
+            Illustrative sample data only: displayed calorie and protein numbers are
+            placeholder examples for UI preview, not verified clinical or medical
+            nutrition information.
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         F. PERSONALIZATION / ABOUT SECTION
+         ========================================================= -->
+    <section class="section section-tinted" id="about">
+      <div class="container personalization-grid">
+        <!-- Image Side -->
+        <div class="personalization-visual reveal">
+          <div class="personalization-image-wrap">
+            <img
+              src="assets/images/personalization-spread.jpg"
+              alt="Fresh whole ingredients including avocado, leafy greens, almonds, oats, and herbs"
+              class="personalization-image"
+              loading="lazy"
+            />
+            <div class="personalization-caption-card">
+              <span class="caption-label">Designed Around 9 User Inputs</span>
+              <p class="caption-text">
+                Age, gender, height, weight, activity level, fitness goal, dietary
+                preference, allergies &amp; disliked foods.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Side -->
+        <div class="personalization-content reveal">
+          <span class="section-eyebrow">Built Around You</span>
+          <h2 class="section-title">Nutrition that fits YOUR life.</h2>
+          <p class="personalization-description">
+            Everyone has different needs. Whether you're looking to maintain your
+            weight, build healthier eating habits, or work toward a personal fitness
+            goal, your meal plan should reflect your lifestyle.
+          </p>
+
+          <div class="personalization-tags" aria-label="Personalization focus areas">
+            <span class="pill-tag">Weight Management</span>
+            <span class="pill-tag">Muscle &amp; Strength</span>
+            <span class="pill-tag">Balanced Nutrition</span>
+            <span class="pill-tag">Vegetarian Choices</span>
+            <span class="pill-tag">Allergy Awareness</span>
+          </div>
+
+          <div class="personalization-actions">
+            <a href="/register" class="btn btn-primary btn-lg" data-plan-cta>
+              Start Your Personalization
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         G. DASHBOARD PREVIEW SECTION
+         ========================================================= -->
+    <section class="section" id="dashboard-preview">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Interface Preview · Sample Dummy Data</span>
+          <h2 class="section-title">Your daily nutrition, clearly organized</h2>
+          <p class="section-subtitle">
+            A frontend preview of the NutriPlan AI user dashboard, showing how
+            calories, meals, hydration, and weekly consistency come together in one
+            calm workspace.
+          </p>
+        </div>
+
+        <!-- Mock Dashboard Shell -->
+        <div class="dashboard-shell reveal" aria-label="NutriPlan AI dashboard UI preview">
+          <!-- Dashboard Top Bar -->
+          <div class="dash-topbar">
+            <div class="dash-user">
+              <span class="dash-avatar" aria-hidden="true">AS</span>
+              <div>
+                <p class="dash-greeting">Sample Daily Overview</p>
+                <p class="dash-date">Goal: Balanced Maintenance · Vegetarian</p>
+              </div>
+            </div>
+            <span class="dash-preview-badge">Frontend UI Preview (Sample Data)</span>
+          </div>
+
+          <!-- Dashboard Content Grid -->
+          <div class="dash-grid">
+            <!-- Left Column: Calorie Summary & Macros -->
+            <div class="dash-card dash-calories">
+              <div class="dash-card-header">
+                <h3>Daily Calorie Overview</h3>
+                <span class="dash-pill">Sample Target</span>
+              </div>
+
+              <div class="calorie-ring-row">
+                <div class="calorie-ring" aria-label="1850 of 2100 sample kcal">
+                  <svg viewBox="0 0 120 120" class="ring-svg" aria-hidden="true">
+                    <circle class="ring-track" cx="60" cy="60" r="50" />
+                    <circle class="ring-fill" cx="60" cy="60" r="50" />
+                  </svg>
+                  <div class="ring-center">
+                    <span class="ring-value">1,850</span>
+                    <span class="ring-unit">/ 2,100 kcal</span>
+                  </div>
+                </div>
+
+                <div class="calorie-summary-stats">
+                  <div class="stat-row">
+                    <span class="stat-name">Consumed</span>
+                    <span class="stat-val">1,850 kcal</span>
+                  </div>
+                  <div class="stat-row">
+                    <span class="stat-name">Remaining</span>
+                    <span class="stat-val stat-val-green">250 kcal</span>
+                  </div>
+                  <div class="stat-row">
+                    <span class="stat-name">Meals Logged</span>
+                    <span class="stat-val">4 of 4</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Daily Nutrition Progress Bars -->
+              <div class="macro-progress-list">
+                <h4 class="dash-subheading">Daily Nutrition Progress</h4>
+
+                <div class="macro-item">
+                  <div class="macro-label-row">
+                    <span>Protein</span>
+                    <span>96g / 110g</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-bar progress-protein" style="width: 87%"></div>
+                  </div>
+                </div>
+
+                <div class="macro-item">
+                  <div class="macro-label-row">
+                    <span>Carbohydrates</span>
+                    <span>205g / 240g</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-bar progress-carbs" style="width: 85%"></div>
+                  </div>
+                </div>
+
+                <div class="macro-item">
+                  <div class="macro-label-row">
+                    <span>Healthy Fats</span>
+                    <span>58g / 70g</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-bar progress-fats" style="width: 83%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Column: Today's Meal Plan -->
+            <div class="dash-card dash-meals">
+              <div class="dash-card-header">
+                <h3>Today's Meal Plan</h3>
+                <span class="dash-meta">4 Meals</span>
+              </div>
+
+              <ul class="dash-meal-list">
+                <li class="dash-meal-item">
+                  <div class="dash-meal-slot">
+                    <span class="slot-badge">Breakfast</span>
+                    <p class="slot-name">Healthy Oats &amp; Fruit</p>
+                  </div>
+                  <div class="dash-meal-right">
+                    <span class="slot-kcal">360 kcal</span>
+                    <span class="slot-status done">Planned</span>
+                  </div>
+                </li>
+
+                <li class="dash-meal-item">
+                  <div class="dash-meal-slot">
+                    <span class="slot-badge">Lunch</span>
+                    <p class="slot-name">Mediterranean Veggie Lunch</p>
+                  </div>
+                  <div class="dash-meal-right">
+                    <span class="slot-kcal">480 kcal</span>
+                    <span class="slot-status done">Planned</span>
+                  </div>
+                </li>
+
+                <li class="dash-meal-item">
+                  <div class="dash-meal-slot">
+                    <span class="slot-badge">Snack</span>
+                    <p class="slot-name">Roasted Chickpeas &amp; Green Tea</p>
+                  </div>
+                  <div class="dash-meal-right">
+                    <span class="slot-kcal">210 kcal</span>
+                    <span class="slot-status done">Planned</span>
+                  </div>
+                </li>
+
+                <li class="dash-meal-item">
+                  <div class="dash-meal-slot">
+                    <span class="slot-badge">Dinner</span>
+                    <p class="slot-name">Paneer Power Plate</p>
+                  </div>
+                  <div class="dash-meal-right">
+                    <span class="slot-kcal">540 kcal</span>
+                    <span class="slot-status upcoming">Evening</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right Column: Water Intake & Weekly Chart -->
+            <div class="dash-side-stack">
+              <!-- Water Intake Card -->
+              <div class="dash-card dash-water">
+                <div class="dash-card-header">
+                  <h3>Water Intake</h3>
+                  <span class="dash-meta" id="waterCounterLabel">6 / 8 glasses</span>
+                </div>
+
+                <div class="water-controls-row">
+                  <div class="water-glasses" id="waterGlasses" aria-label="Sample water intake glasses">
+                    <!-- Populated / interactive preview via JS or static fallback -->
+                    <span class="glass filled" aria-hidden="true"></span>
+                    <span class="glass filled" aria-hidden="true"></span>
+                    <span class="glass filled" aria-hidden="true"></span>
+                    <span class="glass filled" aria-hidden="true"></span>
+                    <span class="glass filled" aria-hidden="true"></span>
+                    <span class="glass filled" aria-hidden="true"></span>
+                    <span class="glass" aria-hidden="true"></span>
+                    <span class="glass" aria-hidden="true"></span>
+                  </div>
+                  <div class="water-buttons">
+                    <button type="button" class="water-btn" id="waterDecrease" aria-label="Decrease sample water glass">−</button>
+                    <button type="button" class="water-btn" id="waterIncrease" aria-label="Increase sample water glass">+</button>
+                  </div>
+                </div>
+                <p class="dash-hint" id="waterHintText">Interactive UI preview — 1.5L of 2.0L daily target</p>
+              </div>
+
+              <!-- Weekly Progress Chart Card -->
+              <div class="dash-card dash-weekly">
+                <div class="dash-card-header">
+                  <h3>Weekly Progress</h3>
+                  <span class="dash-meta">Sample 7-Day Trend</span>
+                </div>
+
+                <div class="weekly-chart" role="img" aria-label="Sample weekly calorie consistency bar chart">
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar" style="height: 76%"></span></div>
+                    <span class="chart-day">Mon</span>
+                  </div>
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar" style="height: 88%"></span></div>
+                    <span class="chart-day">Tue</span>
+                  </div>
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar" style="height: 70%"></span></div>
+                    <span class="chart-day">Wed</span>
+                  </div>
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar" style="height: 92%"></span></div>
+                    <span class="chart-day">Thu</span>
+                  </div>
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar" style="height: 84%"></span></div>
+                    <span class="chart-day">Fri</span>
+                  </div>
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar active" style="height: 95%"></span></div>
+                    <span class="chart-day">Sat</span>
+                  </div>
+                  <div class="chart-col">
+                    <div class="chart-bar-wrap"><span class="chart-bar" style="height: 80%"></span></div>
+                    <span class="chart-day">Sun</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         H. CALL-TO-ACTION SECTION
+         ========================================================= -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <!-- Subtle Decorative Botanical SVG -->
+          <svg class="cta-leaf cta-leaf-left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="M32 168C32 95 95 32 168 32C168 105 105 168 32 168Z" stroke="currentColor" stroke-width="2" />
+            <path d="M32 168L138 62" stroke="currentColor" stroke-width="1.5" />
+            <path d="M74 126L74 86" stroke="currentColor" stroke-width="1.5" />
+            <path d="M104 96L140 96" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <svg class="cta-leaf cta-leaf-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path d="M168 168C95 168 32 105 32 32C105 32 168 95 168 168Z" stroke="currentColor" stroke-width="2" />
+            <path d="M168 168L62 62" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+
+          <div class="cta-content">
+            <h2 class="cta-title">
+              Small changes.<br />
+              Healthier days.<br />
+              A better you.
+            </h2>
+            <p class="cta-description">
+              Start building a healthier eating routine with personalized meal
+              recommendations that work for you.
+            </p>
+            <a href="/register" class="btn btn-cta btn-lg" data-plan-cta>
+              Create Your Free Plan
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       I. FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand-col">
+          <a href="#home" class="brand footer-brand" aria-label="NutriPlan AI Home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </span>
+            <span class="brand-text">NutriPlan <span class="brand-accent">AI</span></span>
+          </a>
+          <p class="footer-description">
+            An AI-based diet and meal planning platform designed to make everyday
+            nutrition clear, personalized, and sustainable.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#meal-plans">Meal Plans</a></li>
+          </ul>
+        </div>
+
+        <!-- Platform -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><button type="button" class="footer-link-btn" data-modal-trigger="contact">Contact</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal-trigger="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="footer-link-btn" data-modal-trigger="terms">Terms of Service</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; <span id="currentYear">2026</span> NutriPlan AI. All rights reserved.
+        </p>
+        <p class="footer-note">
+          Frontend Prototype · Python Flask &amp; ML Integration Upcoming
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ACCESSIBLE PREVIEW MODAL (No Browser Alert Boxes)
+       ========================================================= -->
+  <div class="modal-backdrop" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-badge" id="modalBadge">Coming Soon</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Feature Preview</h3>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-details" id="modalDetails"></div>
+      <div class="modal-actions">
+        <a href="#dashboard-preview" class="btn btn-outline" id="modalSecondaryAction">View Dashboard Preview</a>
+        <button type="button" class="btn btn-primary" id="modalPrimaryAction">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>

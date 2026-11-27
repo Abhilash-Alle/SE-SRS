@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}NutriPlan AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="{{ url_for('home') }}" class="brand" aria-label="NutriPlan AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </span>
+        <span class="brand-text">NutriPlan <span class="brand-accent">AI</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Application Navigation">
+        <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+          <a href="{{ url_for('meal_plan') }}" class="nav-link {% if request.endpoint == 'meal_plan' %}active{% endif %}">Meal Plans</a>
+          <a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">Profile</a>
+          {% if session.get('user_role') == 'admin' %}
+            <a href="{{ url_for('admin_panel') }}" class="nav-link {% if request.endpoint == 'admin_panel' %}active{% endif %}">Admin</a>
+          {% endif %}
+        {% else %}
+          <a href="{{ url_for('home') }}#how-it-works" class="nav-link">How It Works</a>
+          <a href="{{ url_for('home') }}#features" class="nav-link">Features</a>
+        {% endif %}
+      </nav>
+
+      <div class="nav-actions">
+        {% if session.get('user_id') %}
+          <span class="dash-meta">{{ session.get('user_name') }}</span>
+          <a href="{{ url_for('logout') }}" class="btn btn-outline">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-ghost">Login</a>
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+        {% endif %}
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="{{ url_for('home') }}" class="mobile-nav-link">Home</a>
+          {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}" class="mobile-nav-link">Dashboard</a>
+            <a href="{{ url_for('meal_plan') }}" class="mobile-nav-link">Meal Plans</a>
+            <a href="{{ url_for('profile') }}" class="mobile-nav-link">Profile</a>
+            {% if session.get('user_role') == 'admin' %}
+              <a href="{{ url_for('admin_panel') }}" class="mobile-nav-link">Admin</a>
+            {% endif %}
+          {% endif %}
+        </nav>
+        <div class="mobile-nav-actions">
+          {% if session.get('user_id') %}
+            <a href="{{ url_for('logout') }}" class="btn btn-outline btn-full">Logout</a>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline btn-full">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-full">Get Started</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack" role="status">
+            {% for category, message in messages %}
+              <div class="flash-banner flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="footer" style="padding: 28px 0;">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <p class="copyright">&copy; 2026 NutriPlan AI. Educational Diet &amp; Meal Planning System.</p>
+      <p class="footer-note">Calculations and meal plans are educational estimates, not medical advice.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Login — NutriPlan AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <span class="section-eyebrow">Welcome Back</span>
+    <h1 class="app-page-title">Sign in to NutriPlan AI</h1>
+    <p class="app-page-subtitle">Access your nutrition profile, personalized meal plans, and progress logs.</p>
+
+    <form method="POST" action="{{ url_for('login') }}" style="margin-top: 22px;">
+      <input type="hidden" name="next" value="{{ request.args.get('next', '') }}" />
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input class="form-control" type="email" id="email" name="email" value="{{ email or '' }}" required placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" required placeholder="Enter your password" />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg">Login</button>
+    </form>
+
+    <div class="demo-note">
+      <strong>Demo Admin Login:</strong> <code>admin@nutriplan.ai</code> / <code>Admin@123</code><br />
+      Or create your own user account on the registration page.
+    </div>
+
+    <p class="auth-footer">
+      New to NutriPlan AI? <a href="{{ url_for('register') }}">Create a free account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

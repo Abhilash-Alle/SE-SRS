@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Personalized Meal Plans — NutriPlan AI{% endblock %}
+
+{% block content %}
+<div class="app-page-header">
+  <div>
+    <span class="section-eyebrow">Preference-Filtered Meal Recommendations</span>
+    <h1 class="app-page-title">Meal Plan Generator</h1>
+    <p class="app-page-subtitle">Generate daily or weekly meal plans filtered by your dietary preference, allergies, and disliked foods.</p>
+  </div>
+  <a href="{{ url_for('profile') }}" class="btn btn-outline">Edit Profile</a>
+</div>
+
+<div class="disclaimer-box">
+  <strong>Educational Estimate Notice:</strong>
+  <span>{{ disclaimer }}</span>
+</div>
+
+{% if not profile %}
+  <div class="panel" style="text-align: center; padding: 42px 24px;">
+    <h2 class="panel-title" style="margin-bottom: 10px;">Complete your profile first</h2>
+    <p class="app-page-subtitle" style="margin-bottom: 20px;">
+      We need your dietary preference, allergies, and calorie estimate before generating a personalized meal plan.
+    </p>
+    <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg">Set Up My Profile</a>
+  </div>
+{% else %}
+  <div class="panel" style="margin-bottom: 24px;">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Generate &amp; Save a New Plan</h2>
+        <p class="dash-meta">
+          Active filters: <strong>{{ profile.dietary_preference | title }}</strong>
+          · Target ~<strong>{{ profile.recommended_calories | int }} kcal/day</strong>
+          {% if profile.allergies %} · Allergies excluded: <strong>{{ profile.allergies }}</strong>{% endif %}
+          {% if profile.disliked_foods %} · Dislikes excluded: <strong>{{ profile.disliked_foods }}</strong>{% endif %}
+        </p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('meal_plan') }}" class="form-grid-3" style="align-items: end;">
+      <div class="form-group">
+        <label class="form-label" for="plan_name">Plan Name (optional)</label>
+        <input class="form-control" type="text" id="plan_name" name="plan_name" placeholder="e.g. Balanced Weekday Plan" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="plan_type">Plan Duration</label>
+        <select class="form-control" id="plan_type" name="plan_type">
+          <option value="daily">Daily Plan (1 Day)</option>
+          <option value="weekly">Weekly Plan (7 Days)</option>
+        </select>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary btn-full">Generate &amp; Save Plan</button>
+      </div>
+    </form>
+  </div>
+
+  {% if saved_plans %}
+    <div class="plan-tabs">
+      {% for plan in saved_plans %}
+        <a
+          href="{{ url_for('meal_plan', plan_id=plan.id) }}"
+          class="filter-pill {% if active_plan and active_plan.id == plan.id %}active{% endif %}"
+        >
+          {{ plan.plan_name }} ({{ plan.plan_type | capitalize }})
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if active_plan %}
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">{{ active_plan.plan_name }}</h2>
+          <p class="dash-meta">
+            {{ active_plan.plan_type | capitalize }} Plan · Avg {{ active_plan.total_calories | int }} kcal/day · {{ active_plan.total_protein_g }}g protein/day
+          </p>
+        </div>
+        <form method="POST" action="{{ url_for('delete_meal_plan', plan_id=active_plan.id) }}">
+          <button type="submit" class="btn btn-danger-outline btn-sm">Delete Plan</button>
+        </form>
+      </div>
+
+      {% for day_num, items in days_grouped.items() %}
+        <div class="plan-day-section">
+          <h3 class="day-heading">Day {{ day_num }}</h3>
+          <div class="slot-cards-grid">
+            {% for item in items %}
+              <div class="plan-meal-card">
+                <div class="plan-meal-head">
+                  <span class="slot-badge">{{ item.meal_slot }}</span>
+                  <span class="tag">{{ item.dietary_type | title }}{% if item.is_replaced %} · Replaced{% endif %}</span>
+                </div>
+                <h4 class="plan-meal-name">{{ item.name }}</h4>
+                <p class="dash-meta">{{ item.description }}</p>
+
+                <div class="macro-chips">
+                  <span class="macro-chip">{{ item.calories | int }} kcal</span>
+                  <span class="macro-chip">{{ item.protein_g }}g Protein</span>
+                  <span class="macro-chip">{{ item.carbs_g }}g Carbs</span>
+                  <span class="macro-chip">{{ item.fats_g }}g Fats</span>
+                </div>
+
+                {% if item.replacements %}
+                  <form method="POST" action="{{ url_for('replace_meal_item', item_id=item.item_id) }}" class="replace-form">
+                    <select class="form-control" name="new_food_id" aria-label="Choose replacement meal for {{ item.name }}">
+                      {% for alt in item.replacements %}
+                        <option value="{{ alt.id }}">{{ alt.name }} ({{ alt.calories | int }} kcal · {{ alt.protein_g }}g P)</option>
+                      {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-outline btn-sm">Replace</button>
+                  </form>
+                {% else %}
+                  <p class="dash-hint">No additional compatible alternatives in dataset for this slot.</p>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="panel">
+      <p class="app-page-subtitle">No saved meal plans yet. Generate your first daily or weekly plan above.</p>
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

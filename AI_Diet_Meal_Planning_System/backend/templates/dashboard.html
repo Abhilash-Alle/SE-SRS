@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — NutriPlan AI{% endblock %}
+
+{% block head_extra %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="app-page-header">
+  <div>
+    <span class="section-eyebrow">Personal Workspace</span>
+    <h1 class="app-page-title">Welcome, {{ session.get('user_name') }}</h1>
+    <p class="app-page-subtitle">Track your daily meals, weight progress, hydration, and nutrition insights.</p>
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="{{ url_for('profile') }}" class="btn btn-outline">Update Profile</a>
+    <a href="{{ url_for('meal_plan') }}" class="btn btn-primary">Meal Plan Generator</a>
+  </div>
+</div>
+
+<div class="disclaimer-box">
+  <strong>Educational Estimate Notice:</strong>
+  <span>{{ disclaimer }}</span>
+</div>
+
+<!-- Top Summary Cards -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <p class="stat-card-label">Logged Today</p>
+    <p class="stat-card-value">{{ today_totals.calories | int }} kcal</p>
+    <p class="stat-card-note">Est. Target: {{ target_cal }} kcal</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card-label">Protein Today</p>
+    <p class="stat-card-value">{{ today_totals.protein_g | round(1) }} g</p>
+    <p class="stat-card-note">Carbs {{ today_totals.carbs_g | round(1) }}g · Fats {{ today_totals.fats_g | round(1) }}g</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card-label">BMI &amp; Category</p>
+    <p class="stat-card-value">{{ profile.bmi if profile else '--' }}</p>
+    <p class="stat-card-note">{{ bmi_category if bmi_category else 'Complete profile to calculate' }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card-label">Water Logged Today</p>
+    <p class="stat-card-value">{{ today_water }} glasses</p>
+    <p class="stat-card-note">{{ profile.dietary_preference | title if profile else 'No diet set' }}</p>
+  </div>
+</div>
+
+<!-- Suggested Meals & Profile Summary -->
+<div class="two-col-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Latest Meal Plan Suggestions</h2>
+      <a href="{{ url_for('meal_plan') }}" class="btn btn-outline btn-sm">Open Planner</a>
+    </div>
+    {% if suggested_meals %}
+      <ul class="dash-meal-list">
+        {% for meal in suggested_meals %}
+          <li class="dash-meal-item">
+            <div class="dash-meal-slot">
+              <span class="slot-badge">{{ meal.meal_slot }}</span>
+              <p class="slot-name">{{ meal.name }}</p>
+            </div>
+            <div class="dash-meal-right">
+              <span class="slot-kcal">{{ meal.calories | int }} kcal</span>
+              <span class="slot-status done">{{ meal.protein_g }}g Protein</span>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="app-page-subtitle">
+        No saved meal plan yet.
+        <a href="{{ url_for('meal_plan') }}" style="color: var(--color-primary); font-weight: 600;">Generate one now</a>.
+      </p>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Profile Snapshot</h2>
+      <a href="{{ url_for('profile') }}" class="btn btn-outline btn-sm">Edit</a>
+    </div>
+    {% if profile %}
+      <div class="calorie-summary-stats">
+        <div class="stat-row"><span class="stat-name">Age / Gender</span><span class="stat-val">{{ profile.age }} yrs · {{ profile.gender | capitalize }}</span></div>
+        <div class="stat-row"><span class="stat-name">Height / Weight</span><span class="stat-val">{{ profile.height_cm }} cm · {{ profile.weight_kg }} kg</span></div>
+        <div class="stat-row"><span class="stat-name">Goal</span><span class="stat-val">{{ profile.fitness_goal.replace('_', ' ') | title }}</span></div>
+        <div class="stat-row"><span class="stat-name">Diet</span><span class="stat-val">{{ profile.dietary_preference | title }}</span></div>
+        <div class="stat-row"><span class="stat-name">Allergies</span><span class="stat-val">{{ profile.allergies or 'None' }}</span></div>
+        <div class="stat-row"><span class="stat-name">Dislikes</span><span class="stat-val">{{ profile.disliked_foods or 'None' }}</span></div>
+        <div class="stat-row"><span class="stat-name">BMR / TDEE</span><span class="stat-val">{{ profile.bmr | int }} / {{ profile.tdee | int }} kcal</span></div>
+      </div>
+    {% else %}
+      <p class="app-page-subtitle">Set up your profile to calculate BMI, BMR, TDEE, and personalized food filters.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Chart.js Visualizations -->
+<div class="equal-col-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Daily Calories Logged vs. Target</h2>
+    </div>
+    <div class="chart-box">
+      <canvas id="calorieChart"></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Weight Progress Trend</h2>
+    </div>
+    <div class="chart-box">
+      <canvas id="weightChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Logging Forms -->
+<div class="two-col-grid">
+  <!-- Log a Meal -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Log Food / Meal</h2>
+    </div>
+    <form method="POST" action="{{ url_for('log_meal') }}">
+      <div class="form-grid" style="margin-bottom: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="log_date_meal">Date</label>
+          <input class="form-control" type="date" id="log_date_meal" name="log_date" value="{{ today_str }}" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="meal_slot">Meal Slot</label>
+          <select class="form-control" id="meal_slot" name="meal_slot">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch" selected>Lunch</option>
+            <option value="snack">Snack</option>
+            <option value="dinner">Dinner</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="food_item_id">Choose From Food Dataset</label>
+        <select class="form-control" id="food_item_id" name="food_item_id">
+          <option value="">-- Or enter a custom meal below --</option>
+          {% for food in food_items %}
+            <option value="{{ food.id }}">{{ food.name }} ({{ food.calories | int }} kcal · {{ food.protein_g }}g P)</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-grid" style="margin-bottom: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="custom_meal_name">Custom Meal Name</label>
+          <input class="form-control" type="text" id="custom_meal_name" name="custom_meal_name" placeholder="Optional if selected above" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custom_calories">Custom Calories</label>
+          <input class="form-control" type="number" step="1" id="custom_calories" name="custom_calories" placeholder="e.g. 350" />
+        </div>
+      </div>
+
+      <div class="form-grid-3" style="margin-bottom: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="custom_protein">Protein (g)</label>
+          <input class="form-control" type="number" step="0.1" id="custom_protein" name="custom_protein" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custom_carbs">Carbs (g)</label>
+          <input class="form-control" type="number" step="0.1" id="custom_carbs" name="custom_carbs" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="custom_fats">Fats (g)</label>
+          <input class="form-control" type="number" step="0.1" id="custom_fats" name="custom_fats" placeholder="0" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save Meal Log</button>
+    </form>
+  </div>
+
+  <!-- Log Weight/Water & Macro Chart -->
+  <div style="display: flex; flex-direction: column; gap: 24px;">
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Log Weight &amp; Water Progress</h2>
+      </div>
+      <form method="POST" action="{{ url_for('log_progress') }}">
+        <div class="form-grid-3" style="margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="log_date_prog">Date</label>
+            <input class="form-control" type="date" id="log_date_prog" name="log_date" value="{{ today_str }}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="weight_kg">Weight (kg)</label>
+            <input class="form-control" type="number" step="0.1" min="30" max="250" id="weight_kg" name="weight_kg" placeholder="e.g. 67.5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="water_glasses">Water (glasses)</label>
+            <input class="form-control" type="number" min="0" max="30" id="water_glasses" name="water_glasses" value="8" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="notes">Notes</label>
+          <input class="form-control" type="text" id="notes" name="notes" placeholder="Energy level, workout, etc." />
+        </div>
+        <button type="submit" class="btn btn-primary">Save Progress</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Today's Macro Distribution</h2>
+      </div>
+      <div class="chart-box" style="height: 200px;">
+        <canvas id="macroChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Logs & Feedback -->
+<div class="equal-col-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Recent Logs</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in recent_logs %}
+            <tr>
+              <td>{{ log.log_date }}</td>
+              <td>{{ 'Meal' if log.log_type == 'meal_log' else 'Progress' }}</td>
+              <td>
+                {% if log.log_type == 'meal_log' %}
+                  {{ log.meal_name }} ({{ log.calories | int }} kcal)
+                {% else %}
+                  {% if log.weight_kg %}{{ log.weight_kg }} kg · {% endif %}{{ log.water_glasses }} glasses water
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3">No logs recorded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Meal Feedback</h2>
+    </div>
+    <form method="POST" action="{{ url_for('submit_feedback') }}" style="margin-bottom: 16px;">
+      <div class="form-grid" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label class="form-label" for="fb_food">Meal (optional)</label>
+          <select class="form-control" id="fb_food" name="food_item_id">
+            <option value="">General Platform Feedback</option>
+            {% for food in food_items %}
+              <option value="{{ food.id }}">{{ food.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rating">Rating (1-5)</label>
+          <select class="form-control" id="rating" name="rating" required>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Okay</option>
+            <option value="2">2 - Needs Work</option>
+            <option value="1">1 - Poor</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="comment">Comment</label>
+        <input class="form-control" type="text" id="comment" name="comment" required minlength="3" placeholder="Share how this meal worked for you" />
+      </div>
+      <button type="submit" class="btn btn-outline">Submit Feedback</button>
+    </form>
+
+    {% if recent_feedback %}
+      <ul class="dash-meal-list">
+        {% for fb in recent_feedback %}
+          <li class="dash-meal-item">
+            <div>
+              <p class="slot-name">{{ fb.food_name or 'General Feedback' }} ({{ fb.rating }}/5)</p>
+              <p class="dash-meta">{{ fb.comment }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+
+<script id="dashboardChartData" type="application/json">{{ chart_payload_json | safe }}</script>
+{% endblock %}

@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel — NutriPlan AI{% endblock %}
+
+{% block content %}
+<div class="app-page-header">
+  <div>
+    <span class="section-eyebrow">Role-Based Administration</span>
+    <h1 class="app-page-title">NutriPlan AI Admin Panel</h1>
+    <p class="app-page-subtitle">Manage the food dataset, inspect registered users, and review system statistics.</p>
+  </div>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-outline">User Dashboard</a>
+</div>
+
+<!-- System Statistics -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <p class="stat-card-label">Registered Users</p>
+    <p class="stat-card-value">{{ stats.users }}</p>
+    <p class="stat-card-note">Accounts in SQLite</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card-label">Food Dataset Items</p>
+    <p class="stat-card-value">{{ stats.foods }}</p>
+    <p class="stat-card-note">Used by recommender</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card-label">Saved Meal Plans</p>
+    <p class="stat-card-value">{{ stats.meal_plans }}</p>
+    <p class="stat-card-note">Daily &amp; Weekly plans</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card-label">Logs &amp; Feedback</p>
+    <p class="stat-card-value">{{ stats.progress_logs + stats.feedback }}</p>
+    <p class="stat-card-note">{{ stats.progress_logs }} logs · {{ stats.feedback }} feedback</p>
+  </div>
+</div>
+
+<!-- Add Food Item Form -->
+<div class="panel" style="margin-bottom: 24px;">
+  <div class="panel-header">
+    <h2 class="panel-title">Add New Food Item</h2>
+  </div>
+  <form method="POST" action="{{ url_for('admin_add_food') }}">
+    <div class="form-grid-3" style="margin-bottom: 14px;">
+      <div class="form-group">
+        <label class="form-label" for="add_name">Food Name</label>
+        <input class="form-control" type="text" id="add_name" name="name" required placeholder="Quinoa Chickpea Bowl" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_meal_type">Meal Slot</label>
+        <select class="form-control" id="add_meal_type" name="meal_type" required>
+          {% for slot in meal_slots %}
+            <option value="{{ slot }}">{{ slot | capitalize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_dietary_type">Dietary Type</label>
+        <select class="form-control" id="add_dietary_type" name="dietary_type" required>
+          {% for diet in dietary_options %}
+            <option value="{{ diet }}">{{ diet | title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 14px;">
+      <div class="form-group">
+        <label class="form-label" for="add_cal">Calories</label>
+        <input class="form-control" type="number" step="1" id="add_cal" name="calories" required min="1" placeholder="420" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_pro">Protein (g)</label>
+        <input class="form-control" type="number" step="0.1" id="add_pro" name="protein_g" required min="0" placeholder="20" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_carbs">Carbs (g)</label>
+        <input class="form-control" type="number" step="0.1" id="add_carbs" name="carbs_g" required min="0" placeholder="50" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_fats">Fats (g)</label>
+        <input class="form-control" type="number" step="0.1" id="add_fats" name="fats_g" required min="0" placeholder="12" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_fiber">Fiber (g)</label>
+        <input class="form-control" type="number" step="0.1" id="add_fiber" name="fiber_g" min="0" value="5" />
+      </div>
+    </div>
+
+    <div class="form-grid-3" style="margin-bottom: 14px;">
+      <div class="form-group">
+        <label class="form-label" for="add_allergens">Allergens (comma-separated or none)</label>
+        <input class="form-control" type="text" id="add_allergens" name="allergens" value="none" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_ingredients">Ingredients</label>
+        <input class="form-control" type="text" id="add_ingredients" name="ingredients" placeholder="quinoa,chickpeas,spinach" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="add_goals">Goal Tags</label>
+        <input class="form-control" type="text" id="add_goals" name="goal_tags" value="balanced_health,maintenance" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="add_desc">Short Description</label>
+      <input class="form-control" type="text" id="add_desc" name="description" placeholder="Brief meal summary" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Food Item</button>
+  </form>
+</div>
+
+<!-- Food Dataset Table -->
+<div class="panel" style="margin-bottom: 24px;">
+  <div class="panel-header">
+    <h2 class="panel-title">Manage Food Items ({{ foods | length }})</h2>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Slot</th>
+          <th>Diet</th>
+          <th>Calories</th>
+          <th>P / C / F (g)</th>
+          <th>Allergens</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for food in foods %}
+          <tr>
+            <td><strong>{{ food.name }}</strong></td>
+            <td>{{ food.meal_type | capitalize }}</td>
+            <td>{{ food.dietary_type | title }}</td>
+            <td>{{ food.calories | int }} kcal</td>
+            <td>{{ food.protein_g }} / {{ food.carbs_g }} / {{ food.fats_g }}</td>
+            <td>{{ food.allergens or 'none' }}</td>
+            <td style="white-space: nowrap;">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-edit-food='{{ {
+                  "id": food.id,
+                  "name": food.name,
+                  "meal_type": food.meal_type,
+                  "dietary_type": food.dietary_type,
+                  "calories": food.calories,
+                  "protein_g": food.protein_g,
+                  "carbs_g": food.carbs_g,
+                  "fats_g": food.fats_g,
+                  "fiber_g": food.fiber_g,
+                  "allergens": food.allergens,
+                  "ingredients": food.ingredients,
+                  "goal_tags": food.goal_tags,
+                  "description": food.description
+                } | tojson }}'
+              >
+                Edit
+              </button>
+              <form method="POST" action="{{ url_for('admin_delete_food', food_id=food.id) }}" style="display: inline;">
+                <button type="submit" class="btn btn-danger-outline btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Registered Users & Feedback -->
+<div class="equal-col-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Registered Users</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Goal / Diet</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.full_name }}</td>
+              <td>{{ u.email }}</td>
+              <td><span class="tag">{{ u.role }}</span></td>
+              <td>
+                {% if u.dietary_preference %}
+                  {{ u.dietary_preference | title }} ({{ u.recommended_calories | int }} kcal)
+                {% else %}
+                  Profile pending
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">User Feedback</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Meal</th>
+            <th>Rating</th>
+            <th>Comment</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fb in feedback_rows %}
+            <tr>
+              <td>{{ fb.user_name }}</td>
+              <td>{{ fb.food_name or 'General' }}</td>
+              <td>{{ fb.rating }}/5</td>
+              <td>{{ fb.comment }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4">No feedback submitted yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Food Modal -->
+<div class="modal-backdrop" id="editFoodModal" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+  <div class="modal-card" style="max-width: 620px;">
+    <div class="modal-header">
+      <span class="modal-badge">Edit Food Item</span>
+      <button type="button" class="modal-close" id="closeEditModal" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <h3 class="modal-title" id="editModalTitle">Update Food Nutrition Details</h3>
+
+    <form method="POST" id="editFoodForm">
+      <div class="form-grid" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label class="form-label" for="editName">Name</label>
+          <input class="form-control" type="text" id="editName" name="name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editMealType">Meal Slot</label>
+          <select class="form-control" id="editMealType" name="meal_type" required>
+            {% for slot in meal_slots %}
+              <option value="{{ slot }}">{{ slot | capitalize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editDietaryType">Dietary Type</label>
+          <select class="form-control" id="editDietaryType" name="dietary_type" required>
+            {% for diet in dietary_options %}
+              <option value="{{ diet }}">{{ diet | title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editCalories">Calories</label>
+          <input class="form-control" type="number" step="1" id="editCalories" name="calories" required />
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 12px;">
+        <div class="form-group">
+          <label class="form-label" for="editProtein">Protein</label>
+          <input class="form-control" type="number" step="0.1" id="editProtein" name="protein_g" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editCarbs">Carbs</label>
+          <input class="form-control" type="number" step="0.1" id="editCarbs" name="carbs_g" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editFats">Fats</label>
+          <input class="form-control" type="number" step="0.1" id="editFats" name="fats_g" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editFiber">Fiber</label>
+          <input class="form-control" type="number" step="0.1" id="editFiber" name="fiber_g" />
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom: 12px;">
+        <div class="form-group">
+          <label class="form-label" for="editAllergens">Allergens</label>
+          <input class="form-control" type="text" id="editAllergens" name="allergens" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editGoalTags">Goal Tags</label>
+          <input class="form-control" type="text" id="editGoalTags" name="goal_tags" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="editIngredients">Ingredients</label>
+        <input class="form-control" type="text" id="editIngredients" name="ingredients" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="editDescription">Description</label>
+        <input class="form-control" type="text" id="editDescription" name="description" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
